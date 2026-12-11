@@ -34,6 +34,15 @@ relevant section before judging that step.
    one short paragraph before judging anything. If a part is missing, that is already a finding.
 2. **Timing and lookahead** (pitfalls 1-3). The most common and most damaging class. Check every
    signal input for future data, and check the execution price and day.
+   If the signal logic can be called as a function `f(prices) -> signals` and price data is available,
+   run the automatic check (it changes future prices and checks that past signals stay the same):
+   ```
+   python scripts/lookahead_check.py STRATEGY_FILE FUNCTION PRICES_CSV
+   ```
+   Exit code 0 = PASS, 1 = lookahead found (the output says which rows changed and the likely cause),
+   2 = could not run. If the code is not shaped as such a function, write a small wrapper that calls
+   it; do not change its logic. `python scripts/lookahead_check.py --self-test` shows the check
+   catching five known cheats. The script runs the user's code: only run it on code the user gave you.
 3. **Data** (pitfalls 4-6). Adjusted vs raw prices, holiday or filler rows, gaps, scale changes,
    time zones.
 4. **Costs** (pitfall 7). Commission, taxes, spread or slippage on every buy and every sell.
