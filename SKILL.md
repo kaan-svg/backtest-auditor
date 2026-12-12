@@ -46,6 +46,14 @@ relevant section before judging that step.
 3. **Data** (pitfalls 4-6). Adjusted vs raw prices, holiday or filler rows, gaps, scale changes,
    time zones.
 4. **Costs** (pitfall 7). Commission, taxes, spread or slippage on every buy and every sell.
+   If you can get the strategy's daily target positions and the instrument's open/close prices, run:
+   ```
+   python scripts/execution_check.py POSITIONS_CSV PRICES_CSV [--index INDEX_CSV] [--cost 0.0015]
+   ```
+   It recomputes the strategy with trades at the same-bar close, the next-day close and the next-day
+   open, each with no cost, the given cost and double cost, and compares with buy-and-hold. The gap
+   between "same-bar close, no cost" and "next-day open, cost" is how much of the result depends on
+   pitfalls 2 and 7. Use the user's real cost if known; otherwise say which cost you assumed.
 5. **Universe and selection** (pitfalls 8-9). How the instruments were chosen and whether
    delisted ones are missing.
 6. **Overfitting** (pitfalls 10-12). How many variants were tried, whether parameters were chosen on
