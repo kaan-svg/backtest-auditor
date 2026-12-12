@@ -120,7 +120,7 @@ CHEATS = {
     "next bar (shift(-1))": lambda p: (p["close"].shift(-1) > p["close"]).astype(int),
     "whole-series mean": lambda p: (p["close"] > p["close"].mean()).astype(int),
     "centered rolling window": lambda p: (p["close"] > p["close"].rolling(11, center=True).mean()).astype(int),
-    "backward fill": lambda p: (p["close"].where(p.index.dayofweek == 4).bfill() > p["close"]).astype(int),
+    "backward fill": lambda p: (p["close"].where(p.index.day_of_week == 4).bfill() > p["close"]).astype(int),
     "min-max scaling on all data": lambda p: ((p["close"] - p["close"].min())
                                               / (p["close"].max() - p["close"].min()) > 0.5).astype(int),
 }
