@@ -85,7 +85,7 @@ not needed to use it.
 - **Claude Code:** copy the folder to `~/.claude/skills/backtest-auditor/` (all projects) or to
   `.claude/skills/backtest-auditor/` inside one project.
 - **Claude apps:** make a zip and upload it as a skill:
-  `python -m zipfile -c backtest-auditor.zip SKILL.md references scripts`
+  `python package_skill.py` (the zip must contain the `backtest-auditor/` folder, not loose files)
 - **Other agents:** put the folder wherever your agent loads `SKILL.md` skills from.
 
 The scripts need Python 3.11+ with numpy and pandas.
