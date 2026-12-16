@@ -87,12 +87,17 @@ The two or three changes that matter most, in order.
 
 Severity:
 - **CRITICAL**: the reported result is not meaningful until fixed (lookahead, trading at an unknown
-  price, parameters tuned on the reported period with no out-of-sample test).
-- **SERIOUS**: the result is likely overstated by a material amount (no costs on a strategy that
-  trades often, no buy-and-hold comparison, survivorship in a stock universe).
+  price, parameters tuned on the reported period with no out-of-sample test). Also any other finding
+  whose fix alone, when you measure it, turns the result into a loss or puts it below buy-and-hold:
+  missing costs on a strategy that trades often are usually in this group.
+- **SERIOUS**: the result is likely overstated by a material amount, but fixing it alone does not
+  remove it (no buy-and-hold comparison, survivorship in a stock universe, costs on a slow strategy).
 - **MINOR**: worth fixing, unlikely to change the conclusion.
 
 Verdict: any CRITICAL finding means NOT TRUSTWORTHY. Only MINOR findings, plus an out-of-sample result
 compared with buy-and-hold, can be TRUSTWORTHY. Everything else is NEEDS FIXES.
+
+Every number you measured states its assumptions: execution (next-day open or close), cost per trade
+and period. Prefer the scripts' output to your own code; if you wrote your own, say what it does.
 
 Order findings by severity. Do not pad the report: three real findings are better than ten generic ones.
